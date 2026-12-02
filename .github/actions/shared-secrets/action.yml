@@ -12,7 +12,7 @@ runs:
         export-env: true
       env:
         OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.token }}
-        VERCEL_TOKEN: op://ci-shared/vercel/token
-        RAILWAY_TOKEN: op://ci-shared/railway/token
+        VERCEL_TOKEN: op://ci-shared/vercel/credential
+        RAILWAY_TOKEN: op://ci-shared/railway/credential
         # SSH key (check multiline handling on a test repo first):
         # SERVER_SSH_KEY: op://ci-shared/server/private key?ssh-format=openssh

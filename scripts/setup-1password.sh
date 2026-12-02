@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# Optional: CLI path. The manual path (1Password app, no CLI login) is in README.md.
 # One-time setup of the 1Password side:
-#   vault `ci-shared` + items vercel/token, railway/token
+#   vault `ci-shared` + items vercel/credential, railway/credential
 #   service account `github-ci` (read-only on that vault)
 #   its token saved into $ADMIN_VAULT (item `github-ci service account`) so rollout.sh can reuse it.
 #
@@ -35,7 +36,7 @@ make_token_item() {
   read -rsp "$prompt (empty = skip): " val; echo
   [ -z "$val" ] && { echo "item $VAULT/$title: skipped"; return; }
   printf '%s' "$val" | jq -Rs --arg t "$title" \
-    '{title:$t, category:"API_CREDENTIAL", fields:[{id:"token",label:"token",type:"CONCEALED",value:.}]}' \
+    '{title:$t, category:"API_CREDENTIAL", fields:[{id:"credential",label:"credential",type:"CONCEALED",value:.}]}' \
     | op item create --vault "$VAULT" - >/dev/null
   unset val
   echo "item $VAULT/$title: created"
