@@ -1,0 +1,5 @@
+# Copy to orgs.txt (gitignored). One target per line:
+#   <org>              org secret; on GitHub Free also a repo secret in each private repo
+#   repo:<owner/name>  repo secret (for personal accounts)
+my-org
+repo:my-user/my-repo

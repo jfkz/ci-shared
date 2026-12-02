@@ -1,0 +1,18 @@
+name: shared-secrets
+description: Load shared deploy tokens (Vercel, Railway) from 1Password into the job environment
+inputs:
+  token:
+    description: 1Password service account token (OP_SERVICE_ACCOUNT_TOKEN)
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: 1password/load-secrets-action@70062d7a876d3eb6334754fa26efd2fbd90c32f2  # v5.0.1
+      with:
+        export-env: true
+      env:
+        OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.token }}
+        VERCEL_TOKEN: op://ci-shared/vercel/token
+        RAILWAY_TOKEN: op://ci-shared/railway/token
+        # SSH key (check multiline handling on a test repo first):
+        # SERVER_SSH_KEY: op://ci-shared/server/private key?ssh-format=openssh
